@@ -1,0 +1,64 @@
+name: Build and Deploy StillWorks
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Frontend and Go Binary
+    runs-on: windows-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Build Frontend
+        run: |
+          cd frontend
+          npm ci
+          npm run build
+          cd ..
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+
+      - name: Build Go Binary
+        shell: pwsh
+        run: |
+          Write-Host "--- Build Go Backend ---" -ForegroundColor Green
+          go build -o stillworks.exe main.go
+
+      - name: Archive production artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: stillworks-binary
+          path: stillworks.exe
+
+  deploy-production:
+    name: Deploy Binary
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: production
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: stillworks-binary
+
+      - name: Sync Binary to Server
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.0
+        with:
+          server: ${{ secrets.SFTP_HOST }}
+          username: ${{ secrets.SFTP_USERNAME }}
+          password: ${{ secrets.SFTP_PASSWORD }}
+          local-dir: ./
+          server-dir: /releases/v${{ github.run_number }}/
