@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", "Segoe UI", Roboto, sans-serif;
+  --color-brand: #2563eb;
+}
+
+@layer base {
+  html {
+    @apply antialiased;
+  }
+  body {
+    background-color: var(--color-zinc-50);
+    color: var(--color-zinc-900);
+    transition: background-color 0.3s, color 0.3s;
+  }
+}
+
+.dark body {
+  background-color: var(--color-zinc-950);
+  color: var(--color-zinc-100);
+}

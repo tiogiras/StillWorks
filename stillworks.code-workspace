@@ -1,0 +1,8 @@
+{
+  "folders": [
+    { "name": "PROJECT-ROOT", "path": "." },
+    { "name": "BACKEND", "path": "backend" },
+    { "name": "FRONTEND", "path": "frontend" }
+  ],
+  "settings": {}
+}

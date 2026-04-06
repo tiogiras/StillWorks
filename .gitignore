@@ -1,0 +1,29 @@
+# StillWorks Root
+stillworks.db
+stillworks.exe
+stillworks-pi
+*.log
+
+# Backend
+/backend/tmp/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+frontend/.local
+frontend/.env.local
+frontend/*.tsbuildinfo
+frontend/.vite/
+
+# Editor + OS
+.vscode/
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
